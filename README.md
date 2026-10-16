@@ -67,12 +67,4 @@ npm start
 
 Visit < <http://192.168.0.104:3000>> to access the development server.
 
-## Demo Credentials
 
-Admin Login Details
-Email : <maryannewambui0124@gmail.com>
-password: admin@2025
-
-Farmer Login Details
-Email: <nelly@gmail.com>
-password: nelly@2001

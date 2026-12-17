@@ -123,10 +123,9 @@ const [snackbarSeverity, setSnackbarSeverity] = useState("error"); // can be 'su
   setSnackbarOpen(true);
   
     try {
-      const accessToken = localStorage.getItem("access_token");
-      const headers = accessToken ? { Authorization: `Bearer ${accessToken}` } : {};
-  
-      await axios.post(`${apiUrl}/register/`, formData, { headers });
+      // Registration is public: never send a (possibly expired) stored token,
+      // or the backend rejects the request with "token_not_valid".
+      await axios.post(`${apiUrl}/register/`, formData);
   
       setSnackbarMessage("✅ Farmer registered successfully!");
       setSnackbarSeverity("success");

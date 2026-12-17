@@ -23,7 +23,6 @@ import {
   Dashboard as DashboardIcon,
   PeopleAlt as PeopleIcon,
   Agriculture as CropsIcon,
-  AddCircleOutline as AddIcon,
   Menu as MenuIcon,
   ChevronLeft as ChevronLeftIcon,
   Logout as LogoutIcon,

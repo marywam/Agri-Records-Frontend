@@ -44,8 +44,8 @@ const initialProfileShape = {
   gender: "",
 };
 
-const emailRegex = /^[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}$/;
-const usernameRegex = /^[a-zA-Z0-9._\-]{3,30}$/;
+const emailRegex = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
+const usernameRegex = /^[a-zA-Z0-9._-]{3,30}$/;
 
 const GENDER_OPTIONS = [
   { value: "male", label: "Male" },
@@ -65,12 +65,10 @@ const FarmerProfile = () => {
   const [originalProfile, setOriginalProfile] = useState(initialProfileShape);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
-  const [avatarUploading, setAvatarUploading] = useState(false);
   const [message, setMessage] = useState("");
   const [errorMsg, setErrorMsg] = useState("");
   const [editMode, setEditMode] = useState(false);
   const [fieldErrors, setFieldErrors] = useState({});
-  const [avatarPreview, setAvatarPreview] = useState("");
 
   const canonical = (obj) =>
     JSON.stringify(
@@ -96,7 +94,6 @@ const FarmerProfile = () => {
       });
       setProfile(res.data);
       setOriginalProfile(res.data);
-      if (res.data.avatar_url) setAvatarPreview(res.data.avatar_url);
     } catch (e) {
       console.error(e);
       setErrorMsg("Failed to load profile.");
@@ -211,29 +208,6 @@ const FarmerProfile = () => {
     setEditMode(false);
     setMessage("");
     setErrorMsg("");
-  };
-
-  const handleAvatarSelect = async (e) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    setAvatarPreview(URL.createObjectURL(file));
-    setAvatarUploading(true);
-    setMessage("");
-    setErrorMsg("");
-    try {
-      const formData = new FormData();
-      formData.append("avatar", file);
-      await axios.post(`${apiUrl}/profile/avatar/`, formData, {
-        headers: { ...authHeaders, "Content-Type": "multipart/form-data" },
-      });
-      setMessage("Avatar updated.");
-    } catch (err) {
-      console.warn("Avatar endpoint may not exist:", err);
-      setErrorMsg("Failed to upload avatar (endpoint missing?)");
-      setAvatarPreview(profile.avatar_url || "");
-    } finally {
-      setAvatarUploading(false);
-    }
   };
 
   const summaryChips = [

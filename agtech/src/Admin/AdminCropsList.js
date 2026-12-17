@@ -47,7 +47,7 @@ const AdminCropsList = () => {
   const [crops, setCrops] = useState([]);
   const [filtered, setFiltered] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [loadingError, setLoadingError] = useState("");
+  const [, setLoadingError] = useState("");
   const [query, setQuery] = useState("");
   const [page, setPage] = useState(0);
   const rowsPerPage = 10;

@@ -31,7 +31,6 @@ import {
   Person as PersonIcon,
   Agriculture as CropIcon,
   Menu as MenuIcon,
-  Notifications as NotificationsIcon,
   ChevronLeft as ChevronLeftIcon,
   Logout as LogoutIcon,
   DarkMode as DarkModeIcon,

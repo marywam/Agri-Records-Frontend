@@ -10,13 +10,11 @@ import {
   Button,
   Typography,
   Box,
-  Chip,
   Stepper,
   Step,
   StepLabel,
   useMediaQuery,
   InputAdornment,
-  Tooltip,
   Collapse,
   LinearProgress,
   Alert,
@@ -42,7 +40,7 @@ import CheckCircleRoundedIcon from "@mui/icons-material/CheckCircleRounded";
 import WarningAmberRoundedIcon from "@mui/icons-material/WarningAmberRounded";
 
 const USERNAME_REGEX = /^[a-zA-Z0-9._-]{3,30}$/;
-const EMAIL_REGEX = /^[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}$/;
+const EMAIL_REGEX = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
 
 const GENDER_OPTIONS = ["male", "female", "other"];
 

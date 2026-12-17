@@ -66,9 +66,6 @@ const FarmerCrop = () => {
     return () => mq.removeEventListener("change", handler);
   }, [theme.breakpoints.values.md]);
 
-  useEffect(() => {
-    fetchCrops();
-  }, []);
 
   useEffect(() => {
     if (message) {
@@ -92,6 +89,10 @@ const FarmerCrop = () => {
       setLoading(false);
     }
   }, [apiUrl]);
+
+  useEffect(() => {
+    fetchCrops();
+  }, [fetchCrops]);
 
   const handleOpenDialog = (crop = null) => {
     if (crop) {
